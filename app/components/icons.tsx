@@ -64,3 +64,41 @@ export function LinkedinIcon({ size = 16 }: IconProps) {
     </svg>
   );
 }
+export function FiverrGigIcon({ size = 16 }: IconProps) {
+  return (
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={2}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <rect x="3" y="4" width="18" height="16" rx="2" />
+      <path d="M12 8h-1.5A1.5 1.5 0 0 0 9 9.5V11H7.5v2H9v4h2v-4h1.5l.5-2H11V9.8c0-.2.2-.3.4-.3H12V8z" />
+      <circle cx="15.5" cy="16" r="1" />
+    </svg>
+  );
+}
+
+export function FiverrIcon({ size = 16 }: IconProps) {
+  return (
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={2}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <path d="M16 4h-3a4 4 0 0 0-4 4v2H6v3h3v7h3v-7h3.5l.5-3H12V8a1 1 0 0 1 1-1h3V4z" />
+      <circle cx="17.5" cy="18.5" r="1.5" />
+    </svg>
+  );
+}

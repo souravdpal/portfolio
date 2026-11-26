@@ -1,6 +1,6 @@
 import React from "react";
 import { Mail } from "lucide-react";
-import { GithubIcon, InstagramIcon, LinkedinIcon } from "./icons";
+import { GithubIcon, InstagramIcon, LinkedinIcon , FiverrGigIcon , FiverrIcon } from "./icons";
 
 // Replace these three with your real profile URLs and inbox.
 const SOCIALS = [
@@ -8,6 +8,9 @@ const SOCIALS = [
     { label: "Instagram", href: "https://instagram.com/itz_srvsourav", icon: <InstagramIcon size={17} /> },
     { label: "LinkedIn", href: "https://linkedin.com/in/souravdp", icon: <LinkedinIcon size={17} /> },
     { label: "Email", href: "mailto:iamsouravhere1@gmail.com", icon: <Mail size={17} /> },
+    { label: "Fiverr", href: "https://www.fiverr.com/s/DmQpy9V", icon: <FiverrGigIcon size={17} /> },
+    { label: "Fiverr Profile", href: "https://www.fiverr.com/s/r3dy2ej", icon: <FiverrIcon size={17} /> },
+
 ];
 
 export function SocialLinks() {

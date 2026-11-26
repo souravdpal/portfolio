@@ -3,12 +3,6 @@ import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { ArrowLeft, ArrowRight, ArrowUpRight, ImageOff } from "lucide-react";
 
-import { ThemeProvider } from "../../components/context_theme";
-import { AuroraBackground } from "../../components/Aurorabackground";
-import { Navbar } from "../../components/nav";
-import { Footer } from "../../components/footer";
-import { SiteStyles } from "../../components/sitestyles";
-import { MediaStyles } from "../../components/mediastyles";
 import { MediaGallery } from "../../components/mediaGallery";
 import { GithubIcon } from "../../components/icons";
 import { PROJECTS, getProjectBySlug, getProjectSlug } from "../../components/projects";
@@ -41,16 +35,17 @@ export default async function ProjectPage({ params }: Props) {
   const isDev = process.env.NODE_ENV !== "production";
 
   return (
-    <ThemeProvider>
-      <AuroraBackground />
-      <Navbar />
+    <>
       <main className="project-main">
-        <Link href="/#work" className="back-link">
+        <Link href="/work" className="back-link">
           <ArrowLeft size={16} />
           All work
         </Link>
 
-        <header className="glass project-hero">
+        <header id="project-overview" data-hina-section="project" className="glass project-hero">
+          <span className={`project-status project-status--${project.status.toLowerCase().replaceAll(" ", "-")}`}>
+            {project.status}
+          </span>
           <h1>{project.title}</h1>
           <p className="project-lead">{project.description}</p>
 
@@ -125,9 +120,6 @@ export default async function ProjectPage({ params }: Props) {
           </nav>
         )}
       </main>
-      <Footer />
-      <SiteStyles />
-      <MediaStyles />
-    </ThemeProvider>
+    </>
   );
 }

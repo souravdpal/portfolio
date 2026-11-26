@@ -5,7 +5,7 @@ import { PROJECTS } from "./projects";
 
 export function Work() {
   return (
-    <section id="work" className="work">
+    <section id="work" data-hina-section="work" className="work">
       <div className="section-head">
         <h2>Selected work</h2>
         <p>A handful of products shipped end to end, from first sketch to production.</p>

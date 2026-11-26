@@ -27,12 +27,17 @@ export function ProjectCard({ project }: { project: Project }) {
       )}
 
       <div className="project-card-head">
-        <h3>
+        <div>
+          <span className={`project-status project-status--${project.status.toLowerCase().replaceAll(" ", "-")}`}>
+            {project.status}
+          </span>
+          <h3>
           {/* Stretched link: the ::after overlay makes the whole card clickable */}
-          <Link href={`/projects/${slug}`} className="project-title-link">
-            {project.title}
-          </Link>
-        </h3>
+            <Link href={`/projects/${slug}`} className="project-title-link">
+              {project.title}
+            </Link>
+          </h3>
+        </div>
         {project.repoUrl && (
           <a
             href={project.repoUrl}

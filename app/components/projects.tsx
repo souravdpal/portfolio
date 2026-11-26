@@ -2,6 +2,7 @@ export interface Project {
   title: string;
   description: string;
   tags: string[];
+  status: "Live" | "Prototype" | "In development" | "Experimental";
   /** Optional: link to the deployed/live version. Shown as a "Visit site" button. */
   siteUrl?: string;
   /** Optional: link to the source repo. Shown as a small icon-only chip. */
@@ -17,7 +18,8 @@ export const PROJECTS: Project[] = [
   {
     title: "Icart",
     description:
-      "A modern, secure, and highly flexible e-commerce platform built with Next.js, featuring an integrated AI-driven recommendation and decision-making engine. Designed for performance and intelligent user experiences.",
+      "A database-backed e-commerce application for product discovery, cart experiences, and Next.js storefront development.",
+    status: "Live",
     tags: ["Python", "PostgreSql", "Auth System", "Next-JS 16", "Tailwind"],
     repoUrl: "https://github.com/souravdpal/Icart",
     
@@ -27,7 +29,8 @@ export const PROJECTS: Project[] = [
   {
     title: "Aiova",
     description:
-      "An AI × human metaverse where AI characters come alive and hold real conversations — bring anyone into a living, social space.",
+      "An experimental AI character and conversation experience for bringing social, AI-driven personas into a shared web space.",
+    status: "Experimental",
     tags: ["AI integration", "WebSockets", "Python", "SQL", "MongoDB", "Firebase"],
     repoUrl: "https://github.com/souravdpal/space_verse",
     prof_pic: "Aiova",
@@ -36,7 +39,8 @@ export const PROJECTS: Project[] = [
   {
     title: "Hina AI",
     description:
-      "A high-performance autonomous agent that controls your PC, manages music, and researches the web in real time, routing between local systems and LLMs through a custom intent guard.",
+      "A desktop-oriented AI assistant that connects voice interaction, local tools, web research, and MCP integrations.",
+    status: "Prototype",
     tags: ["Shell", "EJS", "Python", "SQL", "Linux", "Docker", "MCP", "RPC", "Selenium"],
     repoUrl: "https://github.com/souravdpal/HINA-prod",
     prof_pic: "Hina",
@@ -45,7 +49,8 @@ export const PROJECTS: Project[] = [
   {
     title: "SelfHelo",
     description:
-      "A safe space for people who feel lonely or stuck — an emotionally intelligent AI companion for journaling, mood tracking, and support.",
+      "An AI companion concept for journaling and mood tracking, with a focus on thoughtful reflection rather than outcome claims.",
+    status: "In development",
     tags: ["Python", "MongoDB", "Groq"],
     repoUrl: "https://github.com/souravdpal/improve",
     prof_pic: "SelfHelo",

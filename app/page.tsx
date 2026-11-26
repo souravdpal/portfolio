@@ -1,28 +1,19 @@
-import { ThemeProvider } from "./components/context_theme";
-import { AuroraBackground } from "./components/Aurorabackground";
-import { Navbar } from "./components/nav";
 import { Hero } from "./components/Hero";
+import { HinaIntro } from "./components/HinaAssistant";
 import { Work } from "./components/work";
 import { About } from "./components/About";
+import { Services } from "./components/Services";
 import { Contact } from "./components/contact";
-import { Footer } from "./components/footer";
-import { SiteStyles } from "./components/sitestyles";
-import { MediaStyles } from "./components/mediastyles";
 
 export default function Home() {
   return (
-    <ThemeProvider>
-      <AuroraBackground />
-      <Navbar />
-      <main>
-        <Hero />
-        <Work />
-        <About />
-        <Contact />
-      </main>
-      <Footer />
-      <SiteStyles />
-      <MediaStyles />
-    </ThemeProvider>
+    <main>
+      <Hero />
+      <HinaIntro />
+      <Work />
+      <Services />
+      <About />
+      <Contact />
+    </main>
   );
 }

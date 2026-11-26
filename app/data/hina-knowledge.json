@@ -1,0 +1,100 @@
+{
+  "name": "Sourav",
+  "bio": "Full-stack developer building web applications, e-commerce products, AI integrations, and workflow automation.",
+  "location": "Delhi, India",
+  "availability": "The portfolio currently says Sourav is open to freelance and full-time opportunities (late 2026).",
+  "skills": [
+    "Next.js",
+    "React",
+    "TypeScript",
+    "Node.js",
+    "Python",
+    "PostgreSQL",
+    "MongoDB",
+    "API integrations",
+    "AI integrations",
+    "MCP",
+    "workflow automation"
+  ],
+  "projects": [
+    {
+      "title": "Icart",
+      "slug": "icart",
+      "status": "Live",
+      "description": "A database-backed e-commerce application for product discovery, cart experiences, and a Next.js storefront.",
+      "technologies": ["Python", "PostgreSQL", "Authentication", "Next.js 16", "Tailwind"],
+      "liveUrl": "https://icart-opal.vercel.app/",
+      "repoUrl": "https://github.com/souravdpal/Icart"
+    },
+    {
+      "title": "Hina AI",
+      "slug": "hina-ai",
+      "status": "Prototype",
+      "description": "A desktop-oriented AI assistant connecting voice interaction, local tools, web research, and MCP integrations.",
+      "technologies": ["Shell", "EJS", "Python", "SQL", "Linux", "Docker", "MCP", "RPC", "Selenium"],
+      "repoUrl": "https://github.com/souravdpal/HINA-prod"
+    },
+    {
+      "title": "Aiova",
+      "slug": "aiova",
+      "status": "Experimental",
+      "description": "An experimental AI character and conversation experience for bringing social AI personas into a shared web space.",
+      "technologies": ["AI integrations", "WebSockets", "Python", "SQL", "MongoDB", "Firebase"],
+      "repoUrl": "https://github.com/souravdpal/space_verse"
+    },
+    {
+      "title": "SelfHelo",
+      "slug": "selfhelo",
+      "status": "In development",
+      "description": "An AI companion concept for journaling and mood tracking. It is not presented as a medical product.",
+      "technologies": ["Python", "MongoDB", "Groq"],
+      "repoUrl": "https://github.com/souravdpal/improve"
+    }
+  ],
+  "experience": [],
+  "education": [],
+  "certifications": [],
+  "services": [
+    "Full-stack web development with Next.js and React",
+    "Backend APIs, authentication, database integration, and feature implementation",
+    "AI integrations, tool-connected workflows, Python automation, and MCP integrations"
+  ],
+  "pricingApproach": "No public rates are listed. Discuss project scope and requirements before estimating.",
+  "howToHire": "Use the contact form to share a short project description, project type, and optional timeline. Sourav will reply to discuss scope and next steps.",
+  "contact": {
+    "email": "mailto:iamsouravhere1@gmail.com",
+    "linkedin": "https://linkedin.com/in/souravdp"
+  },
+  "socialLinks": [
+    {
+      "label": "GitHub",
+      "url": "https://github.com/souravdpal",
+      "icon": "github"
+    },
+    {
+      "label": "LinkedIn",
+      "url": "https://linkedin.com/in/souravdp",
+      "icon": "linkedin"
+    },
+    {
+      "label": "Instagram",
+      "url": "https://instagram.com/itz_srvsourav",
+      "icon": "instagram"
+    },
+    {
+      "label": "Email",
+      "url": "mailto:iamsouravhere1@gmail.com",
+      "icon": "email"
+    },
+    {
+      "label": "Fiverr",
+      "url": "https://www.fiverr.com/s/DmQpy9V",
+      "icon": "fiverr"
+    },
+    {
+      "label": "Fiverr profile",
+      "url": "https://www.fiverr.com/s/r3dy2ej",
+      "icon": "fiverr"
+    }
+  ]
+}

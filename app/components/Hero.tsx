@@ -5,21 +5,24 @@ export function Hero() {
   return (
     <section id="top" className="hero">
       <div className="glass hero-card">
-        <p className="eyebrow">Full-stack developer, building AI that feels present</p>
+        <p className="eyebrow">Full-stack developer · AI integrations · Workflow automation</p>
         <h1>
-          I build software that <em>remembers it's talking to someone.</em>
+          I build full-stack web applications and <em>AI-powered systems.</em>
         </h1>
         <p className="hero-copy">
-          Based in Delhi. Most of what I ship are autonomous agents and companion
-          AI — the kind of software people come back to talk to, not just use.
+          I turn ideas into working software — from Next.js applications and
+          e-commerce platforms to AI agents and workflow automation.
+        </p>
+        <p className="hero-stack">
+          Next.js · React · TypeScript · Node.js · Python · PostgreSQL · AI / MCP
         </p>
         <div className="hero-buttons">
-          <a className="btn-primary" href="#work">
-            See the work
+          <a className="btn-primary" href="/work">
+            View my work
             <ArrowUpRight size={16} className="btn-icon" />
           </a>
-          <a className="btn-ghost" href="#about">
-            About me
+          <a className="btn-ghost" href="/contact">
+            Discuss a project
           </a>
         </div>
       </div>

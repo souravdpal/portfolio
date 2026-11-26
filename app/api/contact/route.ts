@@ -11,7 +11,13 @@ const OWNER_NAME = "Sourav";
 const BOT_NAME = "SOURAV-BOT // Relay";
 
 export async function POST(request: Request) {
-  let body: { name?: string; email?: string; message?: string };
+  let body: {
+    name?: string;
+    email?: string;
+    projectType?: string;
+    timeline?: string;
+    message?: string;
+  };
 
   try {
     body = await request.json();
@@ -21,6 +27,8 @@ export async function POST(request: Request) {
 
   const name = sanitizeHeader(body.name?.trim() ?? "");
   const email = sanitizeHeader(body.email?.trim() ?? "");
+  const projectType = sanitizeHeader(body.projectType?.trim() ?? "");
+  const timeline = sanitizeHeader(body.timeline?.trim() ?? "");
   const message = body.message?.trim() ?? "";
 
   if (!name || !email || !message) {
@@ -40,6 +48,8 @@ export async function POST(request: Request) {
     console.log("[contact form — env vars missing, logging instead]", {
       name,
       email,
+      projectType,
+      timeline,
       message,
     });
     return NextResponse.json({ ok: true, mode: "logged" });
@@ -73,8 +83,8 @@ export async function POST(request: Request) {
       to: TO_EMAIL,
       replyTo: `"${name}" <${email}>`,
       subject: `[Portfolio] New message from ${name}`,
-      text: `New message from ${name} (${email})\nReceived: ${sentAt}\n\n${message}`,
-      html: buildOwnerEmailHtml({ name, email, message, sentAt }),
+      text: `New message from ${name} (${email})\nReceived: ${sentAt}\nProject type: ${projectType || "Not specified"}\nTimeline: ${timeline || "Not specified"}\n\n${message}`,
+      html: buildOwnerEmailHtml({ name, email, projectType, timeline, message, sentAt }),
     });
   } catch (err) {
     console.error("Gmail send error (owner notification):", err);
@@ -115,16 +125,22 @@ export async function POST(request: Request) {
 function buildOwnerEmailHtml({
   name,
   email,
+  projectType,
+  timeline,
   message,
   sentAt,
 }: {
   name: string;
   email: string;
+  projectType: string;
+  timeline: string;
   message: string;
   sentAt: string;
 }) {
   const safeName = escapeHtml(name);
   const safeEmail = escapeHtml(email);
+  const safeProjectType = escapeHtml(projectType || "Not specified");
+  const safeTimeline = escapeHtml(timeline || "Not specified");
   const safeMessage = escapeHtml(message).replace(/\n/g, "<br/>");
 
   return `
@@ -152,6 +168,8 @@ function buildOwnerEmailHtml({
                       <td style="padding:14px 16px;font-size:13px;line-height:1.6;color:#3f3f46;">
                         <div><strong style="color:#18181b;">From:</strong> ${safeName}</div>
                         <div><strong style="color:#18181b;">Email:</strong> <a href="mailto:${safeEmail}" style="color:#2563eb;text-decoration:none;">${safeEmail}</a></div>
+                        <div><strong style="color:#18181b;">Project type:</strong> ${safeProjectType}</div>
+                        <div><strong style="color:#18181b;">Timeline:</strong> ${safeTimeline}</div>
                         <div><strong style="color:#18181b;">Received:</strong> ${escapeHtml(sentAt)}</div>
                       </td>
                     </tr>

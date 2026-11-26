@@ -6,6 +6,7 @@ export function Contact() {
   return (
     <section
       id="contact"
+      data-hina-section="contact"
       className="contact scroll-mt-28 px-4 pt-24 pb-16 flex justify-center"
     >
       <div className="glass contact-card w-full max-w-2xl mx-auto p-6 sm:p-10 flex flex-col items-center text-center">
@@ -15,11 +16,11 @@ export function Contact() {
         </span>
 
         <h2 className="text-2xl sm:text-3xl font-semibold tracking-tight text-white">
-          Let&apos;s build something.
+          Have a project in mind?
         </h2>
         <p className="mt-2 max-w-md text-sm sm:text-base text-white/70">
-          Have a project, role, or idea in mind? Drop a note below and
-          I&apos;ll get back to you soon.
+          Tell me what you&apos;re building or what needs fixing. Share a few
+          details and I&apos;ll reply to discuss scope and next steps.
         </p>
 
         <div className="mt-5 mb-7 flex justify-center">

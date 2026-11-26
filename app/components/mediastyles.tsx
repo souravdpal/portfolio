@@ -49,10 +49,15 @@ export function MediaStyles() {
         margin-bottom: 20px; font-size: 0.9rem;
         color: var(--muted); text-decoration: none;
         transition: color 0.2s ease, transform 0.2s ease;
+        animation: enter-up 0.55s 0.05s cubic-bezier(0.22, 1, 0.36, 1) both;
       }
       .back-link:hover { color: var(--accent); transform: translateX(-3px); }
 
-      .project-hero { padding: clamp(28px, 5vw, 56px); margin-bottom: 48px; }
+      .project-hero {
+        padding: clamp(28px, 5vw, 56px);
+        margin-bottom: 48px;
+        animation: enter-up 0.75s cubic-bezier(0.22, 1, 0.36, 1) both;
+      }
       .project-hero h1 {
         font-size: clamp(2rem, 5.5vw, 3.2rem);
         line-height: 1.1; margin: 0 0 16px;
