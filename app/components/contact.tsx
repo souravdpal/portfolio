@@ -1,33 +1,45 @@
-import React from "react";
 import { ContactForm } from "./contactform";
 import { SocialLinks } from "./sociallinks";
+import { ArrowDownRight, Sparkles } from "lucide-react";
 
 export function Contact() {
   return (
     <section
       id="contact"
       data-hina-section="contact"
-      className="contact scroll-mt-28 px-4 pt-24 pb-16 flex justify-center"
+      className="contact contact-section scroll-mt-28 px-4 pt-24 pb-16 flex justify-center"
     >
-      <div className="glass contact-card w-full max-w-2xl mx-auto p-6 sm:p-10 flex flex-col items-center text-center">
-        <span className="inline-flex items-center gap-2 rounded-full border border-emerald-400/25 bg-emerald-400/10 px-3 py-1 text-xs font-medium text-emerald-300 mb-4">
-          <span className="h-2 w-2 rounded-full bg-emerald-400 animate-pulse" />
-          Open for freelance &amp; full-time roles • Late 2026
-        </span>
+      <div className="glass contact-card">
+        <div className="contact-intro">
+          <span className="contact-availability">
+            <span className="contact-availability-dot" />
+            Open to freelance &amp; full-time roles
+          </span>
+          <p className="eyebrow contact-eyebrow"><Sparkles size={14} /> A good place to start</p>
+          <h1>Let&apos;s build something <span>useful.</span></h1>
+          <p className="contact-lead">
+            Have a product idea, a tricky feature, or a part of your stack that needs care?
+            Tell me what you&apos;re working on. I&apos;ll get back to you and we can figure out the next step.
+          </p>
 
-        <h2 className="text-2xl sm:text-3xl font-semibold tracking-tight text-white">
-          Have a project in mind?
-        </h2>
-        <p className="mt-2 max-w-md text-sm sm:text-base text-white/70">
-          Tell me what you&apos;re building or what needs fixing. Share a few
-          details and I&apos;ll reply to discuss scope and next steps.
-        </p>
+          <div className="contact-social-block">
+            <span className="contact-social-label">Find me around the web</span>
+            <SocialLinks />
+          </div>
 
-        <div className="mt-5 mb-7 flex justify-center">
-          <SocialLinks />
+          <a className="contact-scroll-link" href="#contact-form">
+            Or send a project note <ArrowDownRight size={15} />
+          </a>
         </div>
 
-        <ContactForm />
+        <div className="contact-form-panel" id="contact-form">
+          <div className="contact-form-heading">
+            <span className="contact-form-kicker">Project inquiry</span>
+            <h2>What are you thinking?</h2>
+            <p>A few details are enough. The timeline is optional.</p>
+          </div>
+          <ContactForm />
+        </div>
       </div>
     </section>
   );

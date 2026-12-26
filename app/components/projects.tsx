@@ -27,6 +27,15 @@ export const PROJECTS: Project[] = [
     siteUrl: "https://icart-opal.vercel.app/",
   },
   {
+    title: "Dione",
+    description:
+      "A self-hosted AI workspace for coding, research, voice, files, interactive tools, and multi-step tasks, with configurable model providers and account-scoped memory.",
+    status: "Prototype",
+    tags: ["Next.js", "TypeScript", "AI Workspace", "Python", "Docker", "Web Search", "Voice"],
+    repoUrl: "https://github.com/souravdpal/Dione",
+    prof_pic: "Dione",
+  },
+  {
     title: "Aiova",
     description:
       "An experimental AI character and conversation experience for bringing social, AI-driven personas into a shared web space.",
@@ -34,32 +43,11 @@ export const PROJECTS: Project[] = [
     tags: ["AI integration", "WebSockets", "Python", "SQL", "MongoDB", "Firebase"],
     repoUrl: "https://github.com/souravdpal/space_verse",
     prof_pic: "Aiova",
-    // siteUrl: "https://your-deployed-site.com",
-  },
-  {
-    title: "Hina AI",
-    description:
-      "A desktop-oriented AI assistant that connects voice interaction, local tools, web research, and MCP integrations.",
-    status: "Prototype",
-    tags: ["Shell", "EJS", "Python", "SQL", "Linux", "Docker", "MCP", "RPC", "Selenium"],
-    repoUrl: "https://github.com/souravdpal/HINA-prod",
-    prof_pic: "Hina",
-    // siteUrl: "https://your-deployed-site.com",
-  },
-  {
-    title: "SelfHelo",
-    description:
-      "An AI companion concept for journaling and mood tracking, with a focus on thoughtful reflection rather than outcome claims.",
-    status: "In development",
-    tags: ["Python", "MongoDB", "Groq"],
-    repoUrl: "https://github.com/souravdpal/improve",
-    prof_pic: "SelfHelo",
-    // siteUrl: "https://your-deployed-site.com",
   },
   
 ];
 
-/** "Hina AI" -> "hina-ai" (used in /projects/hina-ai) */
+/** Convert a project title into its /projects/[slug] route segment. */
 export function slugify(title: string): string {
   return title
     .toLowerCase()

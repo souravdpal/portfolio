@@ -36,12 +36,12 @@ export function Navbar() {
         ))}
         <li className="nav-dropdown">
           <details>
-            <summary>HINA-ai</summary>
+            <summary>Dione</summary>
             <div className="nav-dropdown-menu">
-              <Link href="/hina">Chat with HINA</Link>
-              <Link href="/projects/hina-ai">HINA project</Link>
+              <Link href="/hina">Chat with Dione</Link>
+              <Link href="/projects/dione">Dione project</Link>
               <Link href="/projects">All projects</Link>
-              <a href="https://github.com/souravdpal/HINA-prod" target="_blank" rel="noopener noreferrer">
+              <a href="https://github.com/souravdpal/Dione" target="_blank" rel="noopener noreferrer">
                 Source code
               </a>
             </div>
@@ -56,11 +56,11 @@ export function Navbar() {
             {NAV_LINKS.map((link) => (
               <Link key={link.href} href={link.href}>{link.label}</Link>
             ))}
-            <Link href="/hina">Chat with HINA</Link>
-            <Link href="/projects/hina-ai">HINA project</Link>
+            <Link href="/hina">Chat with Dione</Link>
+            <Link href="/projects/dione">Dione project</Link>
             <Link href="/projects">All projects</Link>
-            <a href="https://github.com/souravdpal/HINA-prod" target="_blank" rel="noopener noreferrer">
-              HINA source code
+            <a href="https://github.com/souravdpal/Dione" target="_blank" rel="noopener noreferrer">
+              Dione source code
             </a>
           </div>
         </details>

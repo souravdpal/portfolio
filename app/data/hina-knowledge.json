@@ -24,15 +24,25 @@
       "description": "A database-backed e-commerce application for product discovery, cart experiences, and a Next.js storefront.",
       "technologies": ["Python", "PostgreSQL", "Authentication", "Next.js 16", "Tailwind"],
       "liveUrl": "https://icart-opal.vercel.app/",
-      "repoUrl": "https://github.com/souravdpal/Icart"
+      "repoUrl": "https://github.com/souravdpal/Icart",
+      "setup": {
+        "requirements": ["Node.js 18 or newer", "npm", "a running SQL database"],
+        "steps": ["Clone https://github.com/souravdpal/Icart and enter the Icart folder.", "Run npm install.", "Set DATABASE_URL in .env.local.", "Apply lib/sql/schema.sql, lib/sql/session.sql, and lib/sql/cart.sql to the database.", "Run npm run dev."],
+        "commands": ["git clone https://github.com/souravdpal/Icart.git", "cd Icart", "npm install", "npm run dev"]
+      }
     },
     {
-      "title": "Hina AI",
-      "slug": "hina-ai",
+      "title": "Dione",
+      "slug": "dione",
       "status": "Prototype",
-      "description": "A desktop-oriented AI assistant connecting voice interaction, local tools, web research, and MCP integrations.",
-      "technologies": ["Shell", "EJS", "Python", "SQL", "Linux", "Docker", "MCP", "RPC", "Selenium"],
-      "repoUrl": "https://github.com/souravdpal/HINA-prod"
+      "description": "A self-hosted AI workspace for coding, research, voice, files, interactive tools, and multi-step tasks, with configurable model providers and account-scoped memory.",
+      "technologies": ["Next.js", "TypeScript", "AI Workspace", "Python", "Docker", "Web Search", "Voice"],
+      "repoUrl": "https://github.com/souravdpal/Dione",
+      "setup": {
+        "requirements": ["Node.js 22 and npm", "Python 3 and pip"],
+        "steps": ["Clone https://github.com/souravdpal/Dione.", "Install Node dependencies with npm ci.", "Create and activate a Python virtual environment, then install requirements.txt.", "Create the data directory.", "Generate Prisma and apply migrations.", "Run npm run dev."],
+        "commands": ["git clone https://github.com/souravdpal/Dione.git", "cd Dione", "npm ci", "python3 -m venv .venv", ". .venv/bin/activate", "python -m pip install -r requirements.txt", "mkdir -p data", "npx prisma generate --schema prisma/schema.prisma", "npx prisma migrate deploy --schema prisma/schema.prisma", "npm run dev"]
+      }
     },
     {
       "title": "Aiova",
@@ -40,15 +50,12 @@
       "status": "Experimental",
       "description": "An experimental AI character and conversation experience for bringing social AI personas into a shared web space.",
       "technologies": ["AI integrations", "WebSockets", "Python", "SQL", "MongoDB", "Firebase"],
-      "repoUrl": "https://github.com/souravdpal/space_verse"
-    },
-    {
-      "title": "SelfHelo",
-      "slug": "selfhelo",
-      "status": "In development",
-      "description": "An AI companion concept for journaling and mood tracking. It is not presented as a medical product.",
-      "technologies": ["Python", "MongoDB", "Groq"],
-      "repoUrl": "https://github.com/souravdpal/improve"
+      "repoUrl": "https://github.com/souravdpal/space_verse",
+      "setup": {
+        "requirements": ["Node.js and npm", "Docker for the documented container setup"],
+        "steps": ["Clone https://github.com/souravdpal/space_verse and enter the repository.", "Run npm install inside server/.", "From the repository root, build and start the Docker container.", "Open http://localhost:8080."],
+        "commands": ["git clone https://github.com/souravdpal/space_verse.git", "cd space_verse/server && npm install", "cd ..", "docker build -t aiova .", "docker run -p 8080:8080 aiova"]
+      }
     }
   ],
   "experience": [],

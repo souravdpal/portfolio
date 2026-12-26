@@ -7,6 +7,7 @@ import { FaEnvelope, FaGithub, FaInstagram, FaLinkedinIn } from "react-icons/fa6
 import { SiFiverr } from "react-icons/si";
 import { ArrowUp, Check, Copy, ExternalLink, Mic, Square, X } from "lucide-react";
 import { PROJECTS } from "./projects";
+import { DioneAvatar } from "./DioneAvatar";
 
 /* ---------- types ---------- */
 type HinaAction =
@@ -45,7 +46,7 @@ const HINTS: Record<string, Hint> = {
 };
 
 const TOUR = [
-  { id: "work", text: "This is the work: Icart, Hina AI, Aiova and SelfHelo, shipped end to end." },
+  { id: "work", text: "Take a look at Icart, Dione, and Aiova: three different approaches to useful software." },
   { id: "services", text: "He builds full-stack web apps, backend APIs, and AI and automation integrations." },
   { id: "about", text: "Sourav is a full-stack developer based in Delhi, India." },
   { id: "contact", text: "Share a short project description here and he will reply to discuss scope." },
@@ -62,7 +63,7 @@ const ICONS: Record<string, React.ComponentType<{ size?: number }>> = {
 
 const ROUTE_LABELS: Record<string, string> = {
   "/": "Home",
-  "/hina": "HINA",
+  "/hina": "Dione",
   "/work": "Work",
   "/projects": "Projects",
   "/services": "Services",
@@ -110,13 +111,14 @@ function focusSection(id: string | undefined, reduced: boolean) {
 export function HinaIntro() {
   return (
     <section id="hina-intro" className="hx-intro" data-hina-section="hina">
-      <div className="hx-intro-orb" aria-hidden="true" />
+      <div className="hx-intro-orb"><DioneAvatar size={76} /></div>
       <div>
-        <p className="eyebrow">Portfolio assistant</p>
-        <h2>Meet <span>HINA</span></h2>
+        <p className="eyebrow">Made by Sourav</p>
+        <h2>I&apos;m <span>Dione</span>.</h2>
         <p>
-          Your guide to Sourav’s work. She follows you across the site, so ask anywhere:
-          press <kbd>/</kbd> or <kbd>Ctrl</kbd> + <kbd>K</kbd>, or drag her to any corner.
+          Sourav made me to help you get to know his work. Ask me about a project, a skill,
+          or whatever you&apos;re curious about. I&apos;ll keep it straight and point you to the good stuff.
+          <span className="hx-shortcut-note">I&apos;m around the site too: press <kbd>/</kbd> or <kbd>Ctrl</kbd> + <kbd>K</kbd>.</span>
         </p>
       </div>
     </section>
@@ -285,7 +287,7 @@ export function HinaAssistant() {
       return;
     }
     window.setTimeout(() => {
-      focusSection(sectionIdForRoute(target), reducedRef.current);
+      focusSection(target === "/contact" ? "contact-form" : sectionIdForRoute(target), reducedRef.current);
       window.setTimeout(() => setTrail(""), 1400);
     }, 0);
   };
@@ -366,7 +368,7 @@ export function HinaAssistant() {
 
       if (!response.ok || !response.body) {
         const data = await response.json().catch(() => ({}));
-        throw new Error(data.error || "HINA is busy right now, please try again in a moment.");
+        throw new Error(data.error || "Dione is busy right now, please try again in a moment.");
       }
 
       const reader = response.body.getReader();
@@ -417,7 +419,7 @@ export function HinaAssistant() {
         c
           ? {
             ...c,
-            text: error instanceof Error && error.message ? error.message : "HINA is busy right now, please try again in a moment.",
+            text: error instanceof Error && error.message ? error.message : "Dione is busy right now, please try again in a moment.",
             followUps: followUpsFor(undefined, text),
           }
           : c
@@ -521,7 +523,7 @@ export function HinaAssistant() {
           <div className="hx-hint" role="status">
             <span>{hint.text}</span>
             <button type="button" className="hx-hint-ask" onClick={() => void sendQuestion(hint.question)}>
-              Ask HINA
+              Ask Dione
             </button>
             <button type="button" className="hx-icon-btn" onClick={() => setHint(null)} aria-label="Dismiss suggestion">
               <X size={12} />
@@ -536,13 +538,11 @@ export function HinaAssistant() {
           onPointerUp={onPointerUp}
           onPointerCancel={() => { dragRef.current = null; setOffset(null); }}
           onClick={(e) => { if (e.detail === 0) setOpen((o) => !o); }}
-          aria-label={`HINA is ${stateLabel}. Press to ask a question, or drag to move.`}
+          aria-label={`Dione is ${stateLabel}. Press to ask a question, or drag to move.`}
         >
-          <span className="hx-liquid hx-liquid--1" />
-          <span className="hx-liquid hx-liquid--2" />
-          <span className="hx-liquid hx-liquid--3" />
+          <DioneAvatar state={orbState === "thinking" ? "thinking" : orbState === "speaking" ? "speaking" : "idle"} size={62} />
         </button>
-        <span className="hx-caption">HINA <i /> {stateLabel}</span>
+        <span className="hx-caption">DIONE <i /> {stateLabel}</span>
       </div>
 
       {/* ANSWER CARD (floating, never blocks the page) */}
@@ -563,15 +563,15 @@ export function HinaAssistant() {
                   {copied ? <Check size={14} /> : <Copy size={14} />}
                 </button>
               )}
-              <button type="button" className="hx-icon-btn" onClick={closeAll} aria-label="Close HINA (Esc)">
+              <button type="button" className="hx-icon-btn" onClick={closeAll} aria-label="Close Dione (Esc)">
                 <X size={15} />
               </button>
             </span>
           </header>
 
-          <p className="hx-card-answer">
-            {answer.text || (sending ? <ThinkingDots /> : null)}
-          </p>
+          <div className="hx-card-answer">
+            {answer.text ? <FormattedAnswer text={answer.text} /> : sending ? <ThinkingDots /> : null}
+          </div>
 
           {trail && <p className="hx-trail" role="status">{trail}</p>}
 
@@ -584,7 +584,7 @@ export function HinaAssistant() {
             </div>
           )}
 
-          {answer.action && <GenerativeActions action={answer.action} />}
+          {answer.action && <GenerativeActions action={answer.action} onNavigate={beginNavigation} />}
 
           {answer.followUps.length > 0 && !sending && (
             <div className="hx-followups" aria-label="Suggested follow-ups">
@@ -633,8 +633,8 @@ export function HinaAssistant() {
               value={input}
               onChange={(e) => { setInput(e.target.value); setOrbState(e.target.value ? "listening" : "idle"); }}
               onKeyDown={onInputKeyDown}
-              placeholder="Ask HINA about Sourav…"
-              aria-label="Ask HINA about Sourav"
+              placeholder="Ask Dione about Sourav…"
+              aria-label="Ask Dione about Sourav"
               disabled={sending}
             />
             <span className="hx-bar-keys" aria-hidden="true">↑ history · Esc close</span>
@@ -661,11 +661,72 @@ export function HinaAssistant() {
 
 function ThinkingDots() {
   return (
-    <span className="hx-dots" aria-label="HINA is thinking"><i /><i /><i /></span>
+    <span className="hx-dots" aria-label="Dione is thinking"><i /><i /><i /></span>
   );
 }
 
-function GenerativeActions({ action }: { action: HinaAction }) {
+function FormattedAnswer({ text }: { text: string }) {
+  const fenced = /(```[\s\S]*?(?:```|$))/g;
+  return <>{text.split(fenced).map((part, index) => {
+    if (!part.startsWith("```")) return <FormattedText key={`text-${index}`} text={part} />;
+    const body = part.slice(3);
+    const lineBreak = body.indexOf("\n");
+    const language = lineBreak < 0 ? "" : body.slice(0, lineBreak).trim();
+    const code = (lineBreak < 0 ? body : body.slice(lineBreak + 1)).replace(/```\s*$/, "");
+    return <CodeBlock key={`code-${index}`} language={language} code={code} />;
+  })}</>;
+}
+
+function FormattedText({ text }: { text: string }) {
+  const inlinePattern = /(\*\*[^*]+\*\*|__[^_]+__|`[^`]+`|\*[^*]+\*|_[^_]+_)/g;
+  return <>{text.split(/\n/).map((line, lineIndex) => (
+    <React.Fragment key={`line-${lineIndex}`}>
+      {lineIndex > 0 && !/^\s*[-*]\s+/.test(line) && <br />}
+      {(() => {
+        const bullet = line.match(/^\s*[-*]\s+(.*)$/);
+        const content = bullet ? bullet[1] : line;
+        const formatted = content.split(inlinePattern).filter(Boolean).map((part, index) => {
+          if ((part.startsWith("**") && part.endsWith("**")) || (part.startsWith("__") && part.endsWith("__")))
+            return <strong key={`${lineIndex}-${index}`}>{part.slice(2, -2)}</strong>;
+          if ((part.startsWith("*") && part.endsWith("*")) || (part.startsWith("_") && part.endsWith("_")))
+            return <em key={`${lineIndex}-${index}`}>{part.slice(1, -1)}</em>;
+          if (part.startsWith("`") && part.endsWith("`"))
+            return <code key={`${lineIndex}-${index}`} className="hx-inline-code">{part.slice(1, -1)}</code>;
+          return <React.Fragment key={`${lineIndex}-${index}`}>{part.replace(/\\([*_`])/g, "$1")}</React.Fragment>;
+        });
+        return bullet ? <span className="hx-answer-bullet">{formatted}</span> : formatted;
+      })()}
+    </React.Fragment>
+  ))}</>;
+}
+
+function CodeBlock({ language, code }: { language: string; code: string }) {
+  const [copied, setCopied] = useState(false);
+  const copy = async () => {
+    try {
+      await navigator.clipboard.writeText(code);
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 1600);
+    } catch {
+      setCopied(false);
+    }
+  };
+
+  return (
+    <div className="hx-code-block">
+      <div className="hx-code-head">
+        <span>{language || "Code"}</span>
+        <button type="button" className="hx-code-copy" onClick={() => void copy()} aria-label="Copy code">
+          {copied ? <Check size={13} /> : <Copy size={13} />}
+          {copied ? "Copied" : "Copy"}
+        </button>
+      </div>
+      <pre><code>{code}</code></pre>
+    </div>
+  );
+}
+
+function GenerativeActions({ action, onNavigate }: { action: HinaAction; onNavigate: (action: HinaAction) => void }) {
   if (action.type === "links") {
     return (
       <div className="hx-actions">
@@ -713,7 +774,7 @@ function GenerativeActions({ action }: { action: HinaAction }) {
 
   return (
     <div className="hx-actions">
-      <Link className="hx-cta" href={dest}>{label}<ArrowUp size={14} /></Link>
+      <button type="button" className="hx-cta" onClick={() => onNavigate(action)}>{label}<ArrowUp size={14} /></button>
     </div>
   );
 }
